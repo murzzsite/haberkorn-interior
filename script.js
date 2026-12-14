@@ -12,17 +12,6 @@ if (top_) {
   paint();
 }
 
-const tabs = document.querySelectorAll('.tabs button');
-const shelves = document.querySelectorAll('.shelf');
-const show = (group) => {
-  tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.group === group)));
-  shelves.forEach((s) => { s.hidden = s.dataset.group !== group; s.scrollLeft = 0; });
-};
-if (tabs.length) {
-  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.group)));
-  show(tabs[0].dataset.group);
-}
-
 const form = document.getElementById('lead');
 if (form) {
   // "Обсудить" next to a service puts its name into the message field
@@ -61,18 +50,17 @@ if (form) {
 // 1, 2, 3 under the title take turns
 document.querySelectorAll('.rot').forEach((rot) => {
   const items = rot.querySelectorAll('li');
-  const marks = rot.querySelectorAll('button');
+  const marks = rot.querySelectorAll('.rot-bars i');
   let current = 0;
   let timer;
   const set = (i) => {
     current = i;
     items.forEach((li, n) => li.classList.toggle('on', n === i));
-    marks.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    marks.forEach((b, n) => b.classList.toggle('on', n === i));
   };
   const stop = () => clearInterval(timer);
-  const run = () => { stop(); timer = setInterval(() => set((current + 1) % items.length), 5000); };
-  marks.forEach((b, n) => b.addEventListener('click', () => { set(n); run(); }));
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+  const run = () => { stop(); timer = setInterval(() => set((current + 1) % items.length), 4500); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else { set(current); run(); } });
   run();
 });
 
@@ -91,6 +79,9 @@ document.querySelectorAll('.cx').forEach((cx) => {
     photos.forEach((p, n) => p.classList.toggle('on', n === i));
     cards.forEach((c, n) => c.classList.toggle('off', n !== i));
     marks.forEach((list) => list.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))));
+    const tab = marks[0][i];
+    const row = tab.parentElement;
+    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2 });
     prev.disabled = i === 0;
     next.disabled = i === cards.length - 1;
   };
