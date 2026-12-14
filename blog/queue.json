@@ -1,0 +1,32 @@
+{
+  "site": "https://murzzsite.github.io/haberkorn-interior",
+  "updated": "2026-12-14",
+  "awaiting": [
+    {
+      "slug": "dizayn-doma-pod-klyuch-etapy",
+      "path": "articles/dizayn-doma-pod-klyuch-etapy.md",
+      "title": "Дизайн дома под ключ: что входит и как идёт работа",
+      "description": "Что входит в проект дома под ключ: аудит образа жизни, архитектура, интерьер, ландшафт, мебель и контроль стройки. Этапы работы.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://murzzsite.github.io/haberkorn-interior/blog/preview/6813bd201fd0/dizayn-doma-pod-klyuch-etapy/"
+    },
+    {
+      "slug": "interyer-restorana-otelya-i-spa",
+      "path": "articles/interyer-restorana-otelya-i-spa.md",
+      "title": "Интерьер для ресторана, отеля и спа: с чего начать проект",
+      "description": "Как подойти к интерьеру ресторана, отеля или спа: аудит аудитории, концепция, зонирование, фасад, озеленение и предметы по эскизам.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://murzzsite.github.io/haberkorn-interior/blog/preview/3d68b05fb6d2/interyer-restorana-otelya-i-spa/"
+    },
+    {
+      "slug": "mebel-i-art-obekty-po-eskizam",
+      "path": "articles/mebel-i-art-obekty-po-eskizam.md",
+      "title": "Мебель и арт-объекты по эскизам: что можно заказать",
+      "description": "Какие предметы делают по эскизам: мебель, свет, роспись, ковка, фурнитура. Материалы, техники и как подготовить задачу.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://murzzsite.github.io/haberkorn-interior/blog/preview/9a5abac93ae6/mebel-i-art-obekty-po-eskizam/"
+    }
+  ],
+  "scheduled": [],
+  "published": []
+}

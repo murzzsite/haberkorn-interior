@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /haberkorn-interior/blog/preview/
+
+Sitemap: https://murzzsite.github.io/haberkorn-interior/sitemap.xml

@@ -1,0 +1,40 @@
+{
+  "siteName": "Anna Haberkorn",
+  "siteUrl": "https://murzzsite.github.io/haberkorn-interior",
+  "lang": "ru",
+  "repo": "murzzsite/haberkorn-interior",
+  "ref": "VF3KUT65XM",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "О дизайне интерьера, архитектуре, ландшафте и предметах по эскизам.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Anna Haberkorn",
+    "jobTitle": "",
+    "type": "Person"
+  },
+  "ctaTitle": "Начните с первой встречи",
+  "ctaText": "Она посвящена подробному разбору ваших потребностей и задач. Напишите или оставьте заявку.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#contacts",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/business.html"
+  ],
+  "indexNowKey": "4e2a58e315e8ba52e9f961e4cf1929d0",
+  "previewSecret": "1eec40dc949de8bc",
+  "theme": {
+    "accent": "var(--orange-deep)",
+    "accent-soft": "color-mix(in srgb, var(--orange-deep) 10%, #ffffff)",
+    "bg": "#ffffff",
+    "surface": "#ffffff",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--sub)",
+    "line": "var(--line)"
+  }
+}
