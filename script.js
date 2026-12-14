@@ -58,7 +58,25 @@ if (form) {
   });
 }
 
-// carousel of ways to work together: cards scroll, the photograph follows
+// 1, 2, 3 under the title take turns
+document.querySelectorAll('.rot').forEach((rot) => {
+  const items = rot.querySelectorAll('li');
+  const marks = rot.querySelectorAll('button');
+  let current = 0;
+  let timer;
+  const set = (i) => {
+    current = i;
+    items.forEach((li, n) => li.classList.toggle('on', n === i));
+    marks.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+  };
+  const stop = () => clearInterval(timer);
+  const run = () => { stop(); timer = setInterval(() => set((current + 1) % items.length), 5000); };
+  marks.forEach((b, n) => b.addEventListener('click', () => { set(n); run(); }));
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+  run();
+});
+
+// slides: swipe, arrows, bars or names; the photograph follows
 document.querySelectorAll('.cx').forEach((cx) => {
   const track = cx.querySelector('.cx-track');
   const cards = [...track.children];
@@ -71,6 +89,7 @@ document.querySelectorAll('.cx').forEach((cx) => {
   const set = (i) => {
     current = i;
     photos.forEach((p, n) => p.classList.toggle('on', n === i));
+    cards.forEach((c, n) => c.classList.toggle('off', n !== i));
     marks.forEach((list) => list.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))));
     prev.disabled = i === 0;
     next.disabled = i === cards.length - 1;
@@ -78,7 +97,7 @@ document.querySelectorAll('.cx').forEach((cx) => {
   const at = (i) => cards[i].offsetLeft - cards[0].offsetLeft;
   const go = (i) => {
     const n = Math.max(0, Math.min(cards.length - 1, i));
-    lock = Date.now() + 800;
+    lock = Date.now() + 900;
     set(n);
     track.scrollTo({ left: at(n), behavior: calm.matches ? 'auto' : 'smooth' });
   };
@@ -89,10 +108,9 @@ document.querySelectorAll('.cx').forEach((cx) => {
     if (Date.now() < lock) return;
     let best = 0;
     cards.forEach((c, n) => { if (Math.abs(at(n) - track.scrollLeft) < Math.abs(at(best) - track.scrollLeft)) best = n; });
-    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) best = cards.length - 1;
     if (best !== current) set(best);
   }, { passive: true });
-  ['pointerdown', 'wheel'].forEach((e) => track.addEventListener(e, () => { lock = 0; }, { passive: true }));
+  ['pointerdown', 'wheel', 'touchstart'].forEach((e) => track.addEventListener(e, () => { lock = 0; }, { passive: true }));
   window.addEventListener('resize', () => track.scrollTo({ left: at(current) }));
   set(0);
 });

@@ -95,4 +95,4 @@
 .b-page .top::before { opacity: 0; }
 
 /* тема сайта */
-:root{--b-accent:var(--orange-deep);--b-accent-soft:color-mix(in srgb, var(--orange-deep) 10%, #ffffff);--b-bg:#ffffff;--b-surface:#ffffff;--b-ink:var(--ink);--b-text:var(--ink);--b-soft:var(--sub);--b-line:var(--line)}
+:root{--b-accent:#dcae77;--b-accent-soft:#2f2f2f;--b-bg:#262626;--b-surface:#2f2f2f;--b-ink:#eeeae4;--b-text:#eeeae4;--b-soft:#bcb6ae;--b-line:#454341}

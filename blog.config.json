@@ -29,13 +29,13 @@
   "indexNowKey": "4e2a58e315e8ba52e9f961e4cf1929d0",
   "previewSecret": "1eec40dc949de8bc",
   "theme": {
-    "accent": "var(--orange-deep)",
-    "accent-soft": "color-mix(in srgb, var(--orange-deep) 10%, #ffffff)",
-    "bg": "#ffffff",
-    "surface": "#ffffff",
-    "ink": "var(--ink)",
-    "text": "var(--ink)",
-    "soft": "var(--sub)",
-    "line": "var(--line)"
+    "accent": "#dcae77",
+    "accent-soft": "#2f2f2f",
+    "bg": "#262626",
+    "surface": "#2f2f2f",
+    "ink": "#eeeae4",
+    "text": "#eeeae4",
+    "soft": "#bcb6ae",
+    "line": "#454341"
   }
 }
