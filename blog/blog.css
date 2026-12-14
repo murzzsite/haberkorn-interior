@@ -91,7 +91,7 @@
 }
 
 /* шапка сайта на страницах блога: светлый фон вместо прозрачного над фото */
-.b-page .top { background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.b-page .top { background: var(--b-bg); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 .b-page .top::before { opacity: 0; }
 
 /* тема сайта */
