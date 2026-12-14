@@ -57,3 +57,42 @@ if (form) {
     button.disabled = false;
   });
 }
+
+// carousel of ways to work together: cards scroll, the photograph follows
+document.querySelectorAll('.cx').forEach((cx) => {
+  const track = cx.querySelector('.cx-track');
+  const cards = [...track.children];
+  const photos = cx.querySelectorAll('.cx-photos img');
+  const marks = [cx.querySelectorAll('.cx-tabs button'), cx.querySelectorAll('.cx-bars button')];
+  const [prev, next] = cx.querySelectorAll('.arrow');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let lock = 0;
+  const set = (i) => {
+    current = i;
+    photos.forEach((p, n) => p.classList.toggle('on', n === i));
+    marks.forEach((list) => list.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))));
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+  };
+  const at = (i) => cards[i].offsetLeft - cards[0].offsetLeft;
+  const go = (i) => {
+    const n = Math.max(0, Math.min(cards.length - 1, i));
+    lock = Date.now() + 800;
+    set(n);
+    track.scrollTo({ left: at(n), behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  marks.forEach((list) => list.forEach((b, n) => b.addEventListener('click', () => go(n))));
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  track.addEventListener('scroll', () => {
+    if (Date.now() < lock) return;
+    let best = 0;
+    cards.forEach((c, n) => { if (Math.abs(at(n) - track.scrollLeft) < Math.abs(at(best) - track.scrollLeft)) best = n; });
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) best = cards.length - 1;
+    if (best !== current) set(best);
+  }, { passive: true });
+  ['pointerdown', 'wheel'].forEach((e) => track.addEventListener(e, () => { lock = 0; }, { passive: true }));
+  window.addEventListener('resize', () => track.scrollTo({ left: at(current) }));
+  set(0);
+});

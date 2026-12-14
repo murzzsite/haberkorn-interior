@@ -23,7 +23,8 @@
   "homeLatest": 3,
   "staticPages": [
     "/",
-    "/business.html"
+    "/business.html",
+    "/artefacts.html"
   ],
   "indexNowKey": "4e2a58e315e8ba52e9f961e4cf1929d0",
   "previewSecret": "1eec40dc949de8bc",
