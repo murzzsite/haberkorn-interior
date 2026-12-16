@@ -64,12 +64,12 @@ document.querySelectorAll('.rot').forEach((rot) => {
   run();
 });
 
-// slides: swipe, arrows, bars or names; the photograph follows
+// slides: swipe, arrows or bars; the photograph follows
 document.querySelectorAll('.cx').forEach((cx) => {
   const track = cx.querySelector('.cx-track');
   const cards = [...track.children];
   const photos = cx.querySelectorAll('.cx-photos img');
-  const marks = [cx.querySelectorAll('.cx-tabs button'), cx.querySelectorAll('.cx-bars button')];
+  const marks = [cx.querySelectorAll('.cx-bars button')];
   const [prev, next] = cx.querySelectorAll('.arrow');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
@@ -79,9 +79,6 @@ document.querySelectorAll('.cx').forEach((cx) => {
     photos.forEach((p, n) => p.classList.toggle('on', n === i));
     cards.forEach((c, n) => c.classList.toggle('off', n !== i));
     marks.forEach((list) => list.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))));
-    const tab = marks[0][i];
-    const row = tab.parentElement;
-    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2 });
     prev.disabled = i === 0;
     next.disabled = i === cards.length - 1;
   };
@@ -119,17 +116,49 @@ document.querySelectorAll('.cx').forEach((cx) => {
   const big = lb.querySelector('img');
   let list = [], idx = 0;
   const show = (i) => { idx = (i + list.length) % list.length; big.src = list[idx].src; big.alt = list[idx].alt; };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  let pf = null;
+  const close = () => { lb.hidden = true; if (!pf || pf.hidden) document.body.style.overflow = ''; };
   lb.querySelector('.x').addEventListener('click', close);
   lb.querySelector('.p').addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
   lb.querySelector('.n').addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   document.addEventListener('keydown', (e) => {
-    if (lb.hidden) return;
+    if (lb.hidden) { if (e.key === 'Escape' && pf && !pf.hidden) closeFolio(); return; }
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
   });
+  // a section of the portfolio: every photograph of one category
+  const FOLIO = {"mebel":["Мебель",[["img/pin/mebel-2.jpg","Арт-мебель",736,736],["img/pin/mebel-6.jpg","Арт-мебель",1156,1445],["img/pin/mebel-3.jpg","Арт-мебель",736,1104],["img/pin/mebel-4.jpg","Арт-мебель",474,711],["img/pin/mebel-1.jpg","Арт-мебель",497,674],["img/pin/mebel-5.jpg","Арт-мебель",1024,1280]]],"detali":["Детали мебели",[["img/handle-1.jpg","Дверная ручка",736,736],["img/pin/furn-7.jpg","Ручка с фигуркой",736,920],["img/pin/furn-8.jpg","Латунные ручки",720,1280],["img/pin/furn-10.jpg","Латунные ножки комода",1080,1287],["img/handle-2.jpg","Авторская ручка",735,1291]]],"objects":["Арт-объекты",[["img/pin/furn-5.jpg","Скульптура из полированной стали",736,1104],["img/pin/furn-3.jpg","Кованая решётка из ветвей",1200,1487],["img/pin/furn-9.jpg","Стеклянная панель с растениями",736,977],["img/pin/furn-4.jpg","Стол из цельного камня",816,1456],["img/pillow-1.jpg","Арт-объект из металла",485,577],["img/pillow-2.jpg","Арт-объект из металла",456,531]]],"rospis":["Роспись и барельефы",[["img/wall-4.jpg","Роспись с тропическими листьями",1600,1080],["img/pin/paint-2.jpg","Барельеф на своде",828,1031],["img/pin/furn-2.jpg","Рельефная стена",736,736],["img/pin/furn-1.jpg","Резная колонна",768,1365],["img/wall-2.jpg","Роспись с листьями",922,2048],["img/wall-3.jpg","Роспись с цветущими ветками",922,2048]]],"kartiny":["Картины",[["img/paint-1.jpg","Художественное панно",922,2048],["img/pin/paint-1.jpg","Панно с журавлями",1094,1896],["img/pin/paint-4.jpg","Картина с всадниками",1200,1198],["img/paint-2.jpg","Картина в синих тонах",922,1864],["img/paint-3.jpg","Картина с портретом",922,2048],["img/relief-1.jpg","Барельефное панно",922,2048],["img/relief-2.jpg","Панно с тюльпанами",922,2048],["img/relief-3.jpg","Панно с раковиной",922,2048]]],"fence":["Ограждения",[["img/pin/fence-1.jpg","Кованое ограждение",731,1024],["img/pin/fence-3.jpg","Латунные поручни",1200,1800],["img/pin/fence-2.jpg","Поручни ручной работы",533,800],["img/pin/furn-6.jpg","Резной поручень",810,1440]]],"light":["Свет",[["img/pin/light-1.jpg","Авторский светильник",901,1617],["img/pin/light-2.jpg","Авторский светильник",714,1280],["img/pin/light-3.jpg","Авторский светильник",700,1050],["img/pin/light-4.jpg","Авторский светильник",1080,1120],["img/pin/light-5.jpg","Авторский светильник",709,1087],["img/pin/light-6.jpg","Авторский светильник",683,1024]]]};
+  let opener = null;
+  const closeFolio = () => { pf.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus({ preventScroll: true }); };
+  const openFolio = (key, from) => {
+    const [title, photos] = FOLIO[key];
+    if (!pf) {
+      pf = document.createElement('div');
+      pf.className = 'pf'; pf.hidden = true; pf.setAttribute('role', 'dialog'); pf.setAttribute('aria-modal', 'true');
+      pf.innerHTML = '<div class="pf-head"><h2></h2><button type="button" class="arrow" aria-label="Закрыть">&times;</button></div><div class="pf-grid"></div>';
+      document.body.insertBefore(pf, lb);
+      pf.querySelector('button').addEventListener('click', closeFolio);
+    }
+    opener = from;
+    pf.setAttribute('aria-label', title);
+    pf.querySelector('h2').textContent = title;
+    const grid = pf.querySelector('.pf-grid');
+    grid.textContent = '';
+    const imgs = photos.map(([src, alt, w, h], n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const im = new Image(w, h);
+      im.src = src; im.alt = alt; im.decoding = 'async';
+      b.appendChild(im);
+      b.addEventListener('click', () => { list = imgs; show(n); lb.hidden = false; lb.querySelector('.x').focus(); });
+      grid.appendChild(b);
+      return im;
+    });
+    pf.hidden = false; pf.scrollTop = 0; document.body.style.overflow = 'hidden';
+    pf.querySelector('.pf-head button').focus();
+  };
   rows.forEach((row) => {
     const wrap = document.createElement('div');
     wrap.className = 'rail';
@@ -155,7 +184,9 @@ document.querySelectorAll('.cx').forEach((cx) => {
     imgs.forEach((im, n) => {
       const fig = im.closest('figure');
       fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Открыть фото: ' + im.alt);
-      const open = () => { list = imgs; show(n); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); };
+      const cat = fig.dataset.cat;
+      if (cat) fig.setAttribute('aria-label', 'Открыть раздел: ' + FOLIO[cat][0]);
+      const open = () => { if (cat) { openFolio(cat, fig); return; } list = imgs; show(n); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); };
       fig.addEventListener('click', open);
       fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });

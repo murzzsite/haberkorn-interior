@@ -102,10 +102,6 @@ p,dd,li{text-wrap:pretty}
 
 /* carousel: the whole slide and its photograph fit on one screen */
 .cx{margin-top:var(--air);height:clamp(560px,calc(100vh - var(--head)),860px);height:clamp(560px,calc(100svh - var(--head)),860px);display:flex;flex-direction:column;padding:12px 0 8px;--card:min(500px,calc(100% - 44px))}
-.cx-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 var(--pad);margin-bottom:12px}
-.cx-tabs button{font-family:var(--ff);font-weight:300;font-size:13px;line-height:1.4;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:0;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
-.cx-tabs button:hover{color:var(--ink)}
-.cx-tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--acc)}
 .cx-stage{position:relative;flex:1;min-height:0;width:100%;max-width:1680px;margin:0 auto;overflow:hidden}
 .cx-photos{position:absolute;inset:0}
 .cx-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
@@ -196,7 +192,7 @@ form .btn{align-self:flex-start;min-width:260px}
   .duo,.duo.flip,.contacts,.cols{grid-template-columns:minmax(0,1fr)}
   .duo .tall{position:static}
   .duo .tall img{aspect-ratio:4/4.4}
-  .duo.flip .mosaic{order:2}
+  .duo.flip .folio{order:2}
   .mosaic.six{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:2/2.7}
   .duo .text>.btn{width:100%}
   .band img{height:clamp(220px,66vw,420px)}
@@ -209,8 +205,6 @@ form .btn{align-self:flex-start;min-width:260px}
   .land .intro{margin-left:0}
   .note p{font-size:16.5px;max-width:23em;padding:24px 0}
   .cx{--card:calc(100% - 32px)}
-  .cx-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 16px;margin-bottom:8px}
-  .cx-tabs button{flex:none}
   .cx-track{gap:8px;padding:0 16px;scroll-padding:0 16px;bottom:8px;max-height:calc(100% - 16px)}
   .cx-card{padding:16px 16px 14px;font-size:13px;line-height:1.45}
   .cx-card h3{font-size:17px;margin-bottom:8px}
@@ -248,3 +242,19 @@ form .btn{align-self:flex-start;min-width:260px}
 .lb .x{top:8px;right:8px}
 .lb .p{left:8px;top:50%}
 .lb .n{right:8px;top:50%}
+
+/* portfolio sections */
+.folio{min-width:0}
+.hint{font-size:14px;color:var(--sub);margin-bottom:12px}
+.pf{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 var(--pad) 40px}
+.pf[hidden]{display:none}
+.pf-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;background:var(--bg)}
+.pf-head h2{font-size:clamp(22px,2.4vw,32px)}
+.pf-head .arrow{flex:none}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:1200px;margin:0 auto}
+.pf-grid button{border:0;padding:0;background:var(--panel);cursor:zoom-in}
+.pf-grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.pf-grid img[src*="pillow"],.grid .cut img{object-fit:contain;background:#fff}
+@media (max-width:860px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf-grid img{aspect-ratio:auto}}
+.band.one{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:auto;margin-right:auto}
+.band.one img{height:auto;aspect-ratio:4/5}
