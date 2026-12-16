@@ -80,7 +80,7 @@ p,dd,li{text-wrap:pretty}
 .mosaic.six{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:3/2.4}
 .mosaic.six img:first-child{grid-row:auto}
 .mosaic figure{min-height:0;position:relative;overflow:hidden}
-.mosaic figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:6px 12px;font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--ink);background:var(--plate);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid var(--plate-line);border-radius:0}
+.mosaic figcaption{display:flex;align-items:flex-end;min-height:2.8em;margin-bottom:10px;font-family:var(--ff-head);font-size:16px;line-height:1.4;color:var(--ink)}
 
 /* landscape */
 .land{padding-top:var(--air);text-align:center}
@@ -228,6 +228,7 @@ form .btn{align-self:flex-start;min-width:260px}
 .rail{position:relative;min-width:0}
 .rail>.grid,.rail>.mosaic{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:none;aspect-ratio:auto;-webkit-overflow-scrolling:touch}
 .rail>.grid::-webkit-scrollbar,.rail>.mosaic::-webkit-scrollbar{display:none}
+.rail>.mosaic figure{display:flex;flex-direction:column}
 .rail>.grid figure,.rail>.mosaic figure{flex:0 0 clamp(180px,24vw,320px);scroll-snap-align:start;position:relative;cursor:zoom-in}
 .rail>.grid figure:last-child:nth-child(odd){grid-column:auto}
 .rail>.grid img,.rail>.mosaic img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;grid-row:auto}
@@ -235,7 +236,7 @@ form .btn{align-self:flex-start;min-width:260px}
 .rail>.grid figure:last-child:nth-child(odd) img{aspect-ratio:3/4}
 .rail-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}
 @media (max-width:860px){.rail>.grid figure,.rail>.mosaic figure{flex-basis:62vw}}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px}
+.lb{touch-action:pinch-zoom;position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .lb button{position:absolute;background:transparent;color:var(--ink);border:1px solid var(--line);width:44px;height:44px;font:inherit;font-size:20px;cursor:pointer}
@@ -245,7 +246,6 @@ form .btn{align-self:flex-start;min-width:260px}
 
 /* portfolio sections */
 .folio{min-width:0}
-.hint{font-size:14px;color:var(--sub);margin-bottom:12px}
 .pf{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 var(--pad) 40px}
 .pf[hidden]{display:none}
 .pf-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;background:var(--bg)}
@@ -255,7 +255,7 @@ form .btn{align-self:flex-start;min-width:260px}
 .pf-grid button{border:0;padding:0;background:var(--panel);cursor:zoom-in}
 .pf-grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .pf-grid img[src*="pillow"],.grid .cut img{object-fit:contain;background:#fff}
-@media (max-width:860px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf-grid img{aspect-ratio:auto}}
+@media (max-width:860px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
 .band.one{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:auto;margin-right:auto}
 .band.one img{height:auto;aspect-ratio:4/5}
 
