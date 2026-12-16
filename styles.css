@@ -258,3 +258,6 @@ form .btn{align-self:flex-start;min-width:260px}
 @media (max-width:860px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf-grid img{aspect-ratio:auto}}
 .band.one{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:auto;margin-right:auto}
 .band.one img{height:auto;aspect-ratio:4/5}
+
+.cookie-note{position:fixed;left:12px;bottom:12px;right:12px;z-index:40;max-width:460px;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 18px;background:var(--panel);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--sub)}
+.cookie-note button{flex:none;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--acc);border-radius:0;padding:10px 16px;min-height:44px;cursor:pointer}
