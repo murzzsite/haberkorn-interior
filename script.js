@@ -193,3 +193,13 @@ document.querySelectorAll('.cx').forEach((cx) => {
     sync();
   });
 })();
+
+// cookie notice, shown until it is closed once
+(() => {
+  try { if (localStorage.getItem('cookie-ok')) return; } catch (e) { return; }
+  const box = document.createElement('div');
+  box.className = 'cookie-note';
+  box.innerHTML = '<p>Сайт хранит в браузере только то, что нужно для его работы. <a href="privacy.html#cookie">Подробнее</a></p><button type="button">Понятно</button>';
+  box.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('cookie-ok', '1'); } catch (e) {} box.remove(); });
+  document.body.appendChild(box);
+})();
