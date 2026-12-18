@@ -264,3 +264,6 @@ form .btn{align-self:flex-start;min-width:260px}
 
 h2.statement{font-family:var(--serif,inherit)}
 .statement .soft{display:block;margin-top:14px;font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--acc-hi);text-transform:none;letter-spacing:0}
+
+.band.one.wide{max-width:960px}
+.band.one.wide img{aspect-ratio:96/50}
