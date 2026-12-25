@@ -90,8 +90,23 @@ document.querySelectorAll('[data-variant-section]').forEach((section) => {
       if (next !== active) show(next);
     }
   }, { passive: true });
+  const restoreLinkedVariant = () => {
+    const target = location.hash.slice(1);
+    if (target === 'method-business' || target === 'landscape-business') show(1);
+    else if (target === 'method-residence' || target === 'landscape-residence' || !target) show(0);
+  };
   controls.hidden = false;
   show(0);
+  restoreLinkedVariant();
+  window.addEventListener('hashchange', restoreLinkedVariant);
+});
+
+document.querySelectorAll('a[href="#method-business"], a[href="#method-residence"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hash !== location.hash) return;
+    window.dispatchEvent(new Event('hashchange'));
+    document.getElementById(link.hash.slice(1))?.scrollIntoView();
+  });
 });
 
 // slides: swipe, arrows or bars; the photograph follows

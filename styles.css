@@ -225,6 +225,7 @@ form .btn{align-self:flex-start;min-width:260px}
 @media (max-width:860px){.land-cta .btn{width:100%}}
 
 .variant-section{padding-top:var(--air);scroll-margin-top:calc(var(--head) + 1rem)}
+.variant-section [data-variant],#art{scroll-margin-top:calc(var(--head) + 1rem)}
 .variant-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .variant-controls[hidden],.variant-section [hidden]{display:none}
 .variant-controls button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
