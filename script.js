@@ -101,11 +101,16 @@ document.querySelectorAll('[data-variant-section]').forEach((section) => {
   window.addEventListener('hashchange', restoreLinkedVariant);
 });
 
+const scrollToLinkedVariant = () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.hasAttribute('data-variant')) target.scrollIntoView();
+};
+window.addEventListener('hashchange', scrollToLinkedVariant);
+scrollToLinkedVariant();
 document.querySelectorAll('a[href="#method-business"], a[href="#method-residence"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hash !== location.hash) return;
     window.dispatchEvent(new Event('hashchange'));
-    document.getElementById(link.hash.slice(1))?.scrollIntoView();
   });
 });
 
