@@ -22,6 +22,8 @@ p,dd,li{text-wrap:pretty}
 .top{position:fixed;inset:0 0 auto;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent}
 .top::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(rgba(38,38,38,.85),rgba(38,38,38,0));z-index:-1;pointer-events:none}
 .top.solid,.top.open{background:var(--bg);border-bottom-color:var(--line)}
+.index .top{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px)}
+.index .top::before{display:none}
 .top.solid::before,.top.open::before{opacity:0}
 .mark{font-family:var(--ff-head);font-size:19px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .menu{display:flex;align-items:center;gap:clamp(20px,3vw,44px);font-size:14px}
