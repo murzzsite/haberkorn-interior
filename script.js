@@ -64,6 +64,36 @@ document.querySelectorAll('.rot').forEach((rot) => {
   run();
 });
 
+document.querySelectorAll('[data-variant-section]').forEach((section) => {
+  const controls = section.querySelector('.variant-controls');
+  const buttons = [...controls.querySelectorAll('button')];
+  const panels = [...section.querySelectorAll('[data-variant]')];
+  let active = 0;
+  let start;
+  const show = (index) => {
+    active = index;
+    panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  };
+  buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  section.addEventListener('touchstart', (event) => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  section.addEventListener('touchend', (event) => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+      const next = dx < 0 ? 1 : 0;
+      if (next !== active) show(next);
+    }
+  }, { passive: true });
+  controls.hidden = false;
+  show(0);
+});
+
 // slides: swipe, arrows or bars; the photograph follows
 document.querySelectorAll('.cx').forEach((cx) => {
   const track = cx.querySelector('.cx-track');

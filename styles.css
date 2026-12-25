@@ -224,6 +224,12 @@ form .btn{align-self:flex-start;min-width:260px}
 .land-cta{margin-top:44px;text-align:center}
 @media (max-width:860px){.land-cta .btn{width:100%}}
 
+.variant-section{padding-top:var(--air);scroll-margin-top:calc(var(--head) + 1rem)}
+.variant-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.variant-controls[hidden],.variant-section [hidden]{display:none}
+.variant-controls button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.variant-section [data-variant]{padding-top:clamp(26px,4vw,48px)}
+
 /* artifacts: one swipeable row, tap a picture to open it large */
 .rail{position:relative;min-width:0}
 .rail>.grid,.rail>.mosaic{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:none;aspect-ratio:auto;-webkit-overflow-scrolling:touch}
