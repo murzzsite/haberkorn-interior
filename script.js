@@ -107,6 +107,12 @@ const scrollToLinkedVariant = () => {
 };
 window.addEventListener('hashchange', scrollToLinkedVariant);
 scrollToLinkedVariant();
+const showLinkedCatalog = () => {
+  const catalog = document.getElementById('art-catalog');
+  if (catalog && location.hash === '#art-catalog') catalog.open = true;
+};
+window.addEventListener('hashchange', showLinkedCatalog);
+showLinkedCatalog();
 document.querySelectorAll('a[href="#method-business"], a[href="#method-residence"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.hash !== location.hash) return;
