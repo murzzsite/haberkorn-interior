@@ -21,11 +21,7 @@
   "telegramNotify": true,
   "cadenceDays": 7,
   "homeLatest": 3,
-  "staticPages": [
-    "/",
-    "/business.html",
-    "/artefacts.html"
-  ],
+  "staticPages": ["/"],
   "indexNowKey": "4e2a58e315e8ba52e9f961e4cf1929d0",
   "previewSecret": "1eec40dc949de8bc",
   "theme": {
