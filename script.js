@@ -135,8 +135,8 @@ document.querySelectorAll('.cx').forEach((cx) => {
     photos.forEach((p, n) => p.classList.toggle('on', n === i));
     cards.forEach((c, n) => c.classList.toggle('off', n !== i));
     marks.forEach((list) => list.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))));
-    prev.disabled = i === 0;
-    next.disabled = i === cards.length - 1;
+    if (prev) prev.disabled = i === 0;
+    if (next) next.disabled = i === cards.length - 1;
   };
   const at = (i) => cards[i].offsetLeft - cards[0].offsetLeft;
   const go = (i) => {
@@ -146,8 +146,13 @@ document.querySelectorAll('.cx').forEach((cx) => {
     track.scrollTo({ left: at(n), behavior: calm.matches ? 'auto' : 'smooth' });
   };
   marks.forEach((list) => list.forEach((b, n) => b.addEventListener('click', () => go(n))));
-  prev.addEventListener('click', () => go(current - 1));
-  next.addEventListener('click', () => go(current + 1));
+  prev?.addEventListener('click', () => go(current - 1));
+  next?.addEventListener('click', () => go(current + 1));
+  track.addEventListener('keydown', (event) => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    go(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
   track.addEventListener('scroll', () => {
     if (Date.now() < lock) return;
     let best = 0;
