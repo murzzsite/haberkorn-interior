@@ -278,7 +278,5 @@ h2.statement{font-family:var(--serif,inherit)}
 .band.one.wide{max-width:960px}
 .band.one.wide img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 #landscape-residence .band.one.wide{max-width: min(680px,74vh)}
-/* The garden photo includes a 6px white frame at either side of its 576px canvas. */
-#landscape-business .band.one.wide{max-width:564px;overflow:hidden}
-#landscape-business .band.one.wide img{max-width:none;width:calc(102.12766% + 2px);margin-inline-start:calc(-1.06383% - 1px)}
+#landscape-business .band.one.wide{max-width:564px}
 @media(max-width:860px){#landscape-residence .band.one.wide{max-width:none}}
